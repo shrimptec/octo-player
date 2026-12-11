@@ -345,7 +345,7 @@ fun main(args: Array<String>) {
             state = windowState,
             // Before the app is made: shown, unless it starts in the tray.
             visible = ready?.system?.windowVisible ?: !inTray,
-            title = "Octor Player",
+            title = "Octor",
             undecorated = custom,
             onPreviewKeyEvent = { event ->
                 val made = opened ?: return@Window false

@@ -121,7 +121,7 @@ private fun AboutCard() {
         ) {
             Image(octopus, contentDescription = null, modifier = Modifier.size(FrameSize.OpeningMark / 2))
             Row(horizontalArrangement = Arrangement.spacedBy(Space.M)) {
-                Txt("Octor Player", DesktopType.section, modifier = Modifier.alignByBaseline())
+                Txt("Octor", DesktopType.section, modifier = Modifier.alignByBaseline())
                 val version = appVersion()
                 Txt(if (version.first().isDigit()) "Version $version" else version, DesktopType.meta, OctoColors.TextMuted, Modifier.alignByBaseline())
             }
