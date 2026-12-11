@@ -1,8 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 1024 1024">
   <defs>
     <linearGradient id="body-paint" gradientUnits="userSpaceOnUse" x1="0" y1="55" x2="0" y2="486">
-      <stop offset="0" stop-color="#815CFF"/>
-      <stop offset="1" stop-color="#5229CA"/>
+      <stop offset="0" stop-color="#FFFFFF"/>
+      <stop offset="1" stop-color="#DCDCDC"/>
     </linearGradient>
   </defs>
   <g transform="translate(127.026 157.852) scale(1.433797)">

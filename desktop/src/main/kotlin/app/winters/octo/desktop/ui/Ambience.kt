@@ -56,9 +56,9 @@ import org.jetbrains.skia.Image
 import org.jetbrains.skia.ImageInfo
 import kotlin.math.roundToInt
 
-// Octo's own color, the violet of its icon: the key color while no song
+// Octo's own color, the light grey of its icon: the key color while no song
 // gives one.
-val OctoKey = Color(0xFF9061FA)
+val OctoKey = Color(0xFFD0D0D0)
 
 // The color the glass takes a hint of: the playing song's, or Octo's.
 val LocalKeyColour = staticCompositionLocalOf { OctoKey }

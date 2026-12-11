@@ -31,7 +31,7 @@ import kotlin.math.roundToInt
 
 // Octo's octopus and its icon, drawn from the one vector every icon comes
 // from (tools/appicon/octopus.svg, bundled as /octo-octopus.svg), so each is
-// sharp at any size and density. The icon is the octopus on its lavender
+// sharp at any size and density. The icon is the octopus on its near-black
 // tile, as tools/appicon/make_app_icon.py draws the square: a diagonal
 // gradient, a soft white light in the middle, the octopus over it.
 object OctopusArt {
@@ -52,9 +52,9 @@ object OctopusArt {
     // The icon's octopus on its tile.
     const val SquareReach = 0.44f
 
-    private val SkyTop = Color.makeRGB(0xC9, 0xBE, 0xFF)
-    private val SkyBottom = Color.makeRGB(0x9C, 0x8A, 0xF0)
-    private const val GlowAlpha = 0.45f
+    private val SkyTop = Color.makeRGB(0x2E, 0x2E, 0x2E)
+    private val SkyBottom = Color.makeRGB(0x05, 0x05, 0x05)
+    private const val GlowAlpha = 0.10f
     private const val GlowRadius = 0.50f
 
     // A plain raster surface of the size asked for.

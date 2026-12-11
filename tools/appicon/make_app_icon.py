@@ -59,13 +59,12 @@ IOS_SIZE = 1024
 # The octopus's parts, back to front.
 PARTS = ["body", "headphones", "pads"]
 
-# The tile: a lavender, lighter at the top left, with a soft white light
-# behind the octopus. A dark tile hid the octopus, and a lighter indigo
-# one blends into its violet; on lavender it stands out as painted.
-SKY_TOP = "#C9BEFF"
-SKY_BOTTOM = "#9C8AF0"
+# The tile: near black, lighter at the top left, with a faint white light
+# behind the octopus. The octopus is white and grey, so it stands out on it.
+SKY_TOP = "#2E2E2E"
+SKY_BOTTOM = "#050505"
 GLOW = "#FFFFFF"
-GLOW_ALPHA = 0.45
+GLOW_ALPHA = 0.10
 GLOW_RADIUS = 0.50   # of the side, from the centre
 
 # How far the octopus reaches from the tile's centre, as a share of the side.

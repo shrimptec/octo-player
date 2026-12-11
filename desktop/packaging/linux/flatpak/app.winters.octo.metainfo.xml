@@ -49,8 +49,8 @@
     </screenshot>
   </screenshots>
   <branding>
-    <color type="primary" scheme_preference="light">#B9A6FF</color>
-    <color type="primary" scheme_preference="dark">#3B1F99</color>
+    <color type="primary" scheme_preference="light">#E6E6E6</color>
+    <color type="primary" scheme_preference="dark">#1A1A1A</color>
   </branding>
   <content_rating type="oars-1.1"/>
   <supports>
