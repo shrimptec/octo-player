@@ -346,7 +346,7 @@ fun SignInPage(app: AppState, backdrop: HazeState) {
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     SignInCard(backdrop, short, scroll, pinTop, floor, onContent = { content = it }, modifier = Modifier.weight(1f, fill = false)) {
-                        Txt("Octo", OctoType.display)
+                        Txt("Octor", OctoType.display)
                         Txt(
                             when {
                                 form.invite != null -> "Sign up for your family's Octo server."
