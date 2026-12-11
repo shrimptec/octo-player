@@ -5,7 +5,7 @@
 #   octor-player install    build from source, install to ~/.local, add the menu entry
 set -euo pipefail
 
-REPO="${OCTOR_PLAYER_REPO:-$HOME/Projects/octo-player-fork}"
+REPO="${OCTOR_PLAYER_REPO:-$HOME/Projects/octor-player}"
 JAVA_HOME="${OCTOR_JDK:-$HOME/.local/jdks/jdk-25.0.5.1+2}"
 APP="$HOME/.local/share/octor-player"
 export JAVA_HOME PATH="$JAVA_HOME/bin:$PATH"
