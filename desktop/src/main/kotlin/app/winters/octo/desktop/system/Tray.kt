@@ -65,8 +65,8 @@ fun trayMenu(now: NowPlaying?, miniPlayerOpen: Boolean): List<TrayEntry> = listO
 // library while one runs and the window is hidden (`read`), its step and
 // count, and otherwise what plays.
 fun trayTooltip(now: NowPlaying?, read: CopyRunState? = null): String {
-    if (read != null) return "Octo: " + readLine(read)
-    return now?.let { "Octo: " + shortLabel(songLine(it), 100) } ?: "Octo"
+    if (read != null) return "Octor: " + readLine(read)
+    return now?.let { "Octor: " + shortLabel(songLine(it), 100) } ?: "Octor"
 }
 
 // Whether closing the window leaves Octo in the tray: only with the setting
@@ -169,7 +169,7 @@ class TrayKeeper(
 class AwtTray(private val onAction: (TrayAction) -> Unit) : TrayHost {
     private var icon: TrayIcon? = null
     private var image: Image? = null
-    private var tooltip = "Octo"
+    private var tooltip = "Octor"
     private var entries: List<TrayEntry> = emptyList()
 
     // Passes on the system's word that its tray is there (true) or gone.

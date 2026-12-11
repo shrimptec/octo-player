@@ -14,7 +14,7 @@ gradle() { (cd "$REPO" && ./gradlew -Dorg.gradle.java.installations.paths="$JAVA
 
 case "${1:-run}" in
   run)
-    exec "$APP/bin/Octo" ;;
+    exec "$APP/bin/Octor" ;;
   dev)
     gradle :desktop:run ;;
   install)
@@ -29,7 +29,7 @@ case "${1:-run}" in
 Type=Application
 Name=Octor
 Comment=Music player for your Octor server
-Exec=$APP/bin/Octo
+Exec=$APP/bin/Octor
 Icon=octor
 Categories=AudioVideo;Audio;Player;
 StartupWMClass=app-winters-octo-desktop-MainKt

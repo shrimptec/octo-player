@@ -55,8 +55,8 @@ class TrayAndNoticesTest {
         val heading = trayMenu(now(title = "A".repeat(80), artist = ""), false).first() as TrayEntry.Heading
         assertEquals(48, heading.text.length)
         assertEquals('…', heading.text.last())
-        assertEquals("Octo", trayTooltip(null))
-        assertEquals("Octo: Title · Artist", trayTooltip(now()))
+        assertEquals("Octor", trayTooltip(null))
+        assertEquals("Octor: Title · Artist", trayTooltip(now()))
     }
 
     @Test

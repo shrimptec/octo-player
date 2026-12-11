@@ -1,13 +1,13 @@
 """Octo for Linux as a Flatpak, from the same app image as the DEB and RPM.
 
   flatpak.py bundle --image DIR --version 1.12.0 --out DIR
-      Builds Octo-<version>-linux-x64.flatpak from createDistributable's
+      Builds Octor-<version>-linux-x64.flatpak from createDistributable's
       Octo folder (run through ./gradlew :desktop:packageFlatpak). Needs
       flatpak and flatpak-builder, and the Flathub remote for the runtime:
         flatpak remote-add --user --if-not-exists flathub https://dl.flathub.org/repo/flathub.flatpakrepo
         flatpak install --user -y flathub org.freedesktop.Platform//25.08 org.freedesktop.Sdk//25.08
 
-  flatpak.py flathub --version 1.12.0 --zip Octo-1.12.0-linux-x64-portable.zip --out DIR
+  flatpak.py flathub --version 1.12.0 --zip Octor-1.12.0-linux-x64-portable.zip --out DIR
       Writes the folder a Flathub submission is: app.winters.octo.json with
       the released portable zip's address and SHA-256, and the files beside
       it. Flathub builds from that zip; after the first submission its
@@ -108,12 +108,12 @@ def with_source(base: dict, source: dict, branch: str | None = None) -> dict:
 
 
 def bundle(image: Path, version: str, out: Path) -> Path:
-    if not (image / "bin/Octo").is_file():
-        fail(f"{image} is not createDistributable's Octo folder (no bin/Octo)")
+    if not (image / "bin/Octor").is_file():
+        fail(f"{image} is not createDistributable's Octo folder (no bin/Octor)")
     out.mkdir(parents=True, exist_ok=True)
     # An early version installs on its own branch, as the release is marked early.
     branch = "beta" if "-" in version else "stable"
-    target = out / f"Octo-{version}-linux-x64.flatpak"
+    target = out / f"Octor-{version}-linux-x64.flatpak"
     with tempfile.TemporaryDirectory(prefix="flatpak-", dir=out.parent) as temp:
         work = Path(temp)
         shutil.copytree(image, work / "octo", symlinks=True)
@@ -130,7 +130,7 @@ def bundle(image: Path, version: str, out: Path) -> Path:
 def flathub(version: str, zip_file: Path, out: Path) -> Path:
     out.mkdir(parents=True, exist_ok=True)
     source = copy.deepcopy(manifest()["modules"][0]["sources"][0])
-    source["url"] = f"{RELEASES}/desktop-v{version}/Octo-{version}-linux-x64-portable.zip"
+    source["url"] = f"{RELEASES}/desktop-v{version}/Octor-{version}-linux-x64-portable.zip"
     source["sha256"] = sha256(zip_file)
     target = out / f"{APP_ID}.json"
     target.write_text(json.dumps(with_source(manifest(), source), indent=2) + "\n", encoding="utf-8")

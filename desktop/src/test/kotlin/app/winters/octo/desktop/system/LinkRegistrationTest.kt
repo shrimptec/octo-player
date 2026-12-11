@@ -50,10 +50,10 @@ class LinkRegistrationTest {
         try {
             assertTrue(registerWithLinuxDesktop("/opt/octo/bin/Octo", folder, makeDefault = false))
             // Named as the package names its own, so it is read in its place.
-            val file = java.io.File(folder, "octo-Octo.desktop")
+            val file = java.io.File(folder, "octor-Octor.desktop")
             val entry = file.readText()
             assertTrue("Exec=\"/opt/octo/bin/Octo\" %U" in entry)
-            assertTrue("Icon=/opt/octo/lib/Octo.png" in entry)
+            assertTrue("Icon=/opt/octo/lib/Octor.png" in entry)
             assertTrue("audio/flac;" in entry)
             assertTrue("x-scheme-handler/octo;" in entry)
             // The same program again changes nothing.
@@ -81,7 +81,7 @@ class LinkRegistrationTest {
         }
         assertTrue(inFlatpak(flatpak))
         assertEquals("app.winters.octo", linuxDesktopId(flatpak))
-        assertEquals("octo-Octo", linuxDesktopId { null })
+        assertEquals("octor-Octor", linuxDesktopId { null })
     }
 
     // An AppImage's files go when it quits: the entry starts the AppImage
@@ -91,14 +91,14 @@ class LinkRegistrationTest {
         val root = kotlin.io.path.createTempDirectory("octo-image").toFile()
         try {
             val mount = java.io.File(root, ".mount_OctoAb12").apply { java.io.File(this, "usr/lib").mkdirs() }
-            java.io.File(mount, "usr/lib/Octo.png").writeBytes(byteArrayOf(1, 2, 3))
+            java.io.File(mount, "usr/lib/Octor.png").writeBytes(byteArrayOf(1, 2, 3))
             val image = java.io.File(root, "My Apps/Octo.AppImage").apply { parentFile.mkdirs(); writeText("image") }
             val applications = java.io.File(root, "data/applications")
             val env = mapOf("APPDIR" to mount.path, "APPIMAGE" to image.path)::get
             val program = "${mount.path}/usr/bin/Octo"
             assertTrue(registerWithLinuxDesktop(program, applications, makeDefault = false, env = env))
             mount.deleteRecursively()
-            val entry = java.io.File(applications, "octo-Octo.desktop").readText()
+            val entry = java.io.File(applications, "octor-Octor.desktop").readText()
             assertTrue("Exec=\"${image.absoluteFile.path}\" %U" in entry, entry)
             assertFalse(mount.name in entry, "nothing points into the mounted files")
             val icon = java.io.File(entry.lineSequence().first { it.startsWith("Icon=") }.substringAfter('='))

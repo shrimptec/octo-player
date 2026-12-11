@@ -36,7 +36,7 @@
         "mkdir -p /app/octo",
         "cp -a octo/bin octo/lib /app/octo/",
         "rm -f /app/octo/lib/app/octo-portable",
-        "chmod 755 /app/octo/bin/Octo",
+        "chmod 755 /app/octo/bin/Octor",
         "find /app/octo -type f \\( -name '*.so*' -o -path '*/runtime/bin/*' -o -name jspawnhelper -o -name jexec \\) -exec chmod 755 {} +",
         "install -Dm755 octo-launcher /app/bin/octo",
         "install -Dm644 app.winters.octo.desktop /app/share/applications/app.winters.octo.desktop",
@@ -46,7 +46,7 @@
       "sources": [
         {
           "type": "archive",
-          "url": "https://github.com/winters27/octo/releases/download/desktop-v1.12.0/Octo-1.12.0-linux-x64-portable.zip",
+          "url": "https://github.com/winters27/octo/releases/download/desktop-v1.12.0/Octor-1.12.0-linux-x64-portable.zip",
           "sha256": "filled in by flatpak.py flathub from the released zip",
           "dest": "octo",
           "only-arches": ["x86_64"],

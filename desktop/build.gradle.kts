@@ -352,7 +352,7 @@ compose.desktop {
             // Flatpak, AppImage and pacman package are made from the same
             // app image by the tasks at the end of this file.
             targetFormats(TargetFormat.Msi, TargetFormat.Dmg, TargetFormat.Deb, TargetFormat.Rpm)
-            packageName = "Octo"
+            packageName = "Octor"
             // Files beside the jars: the native libraries (shareAppNatives).
             appResourcesRootDir.set(layout.dir(shareAppNatives.map { it.destinationDir }))
             // The installers need a first number above 0 (macOS insists).
@@ -382,7 +382,7 @@ compose.desktop {
             if (hostName.startsWith("windows")) modules("jdk.crypto.mscapi")
             windows {
                 iconFile = file("icons/octo.ico")
-                menuGroup = "Octo"
+                menuGroup = "Octor"
                 shortcut = true
                 menu = true
                 dirChooser = true
@@ -429,7 +429,7 @@ compose.desktop {
             }
             linux {
                 iconFile = file("icons/octo.png")
-                packageName = "octo"
+                packageName = "octor"
                 menuGroup = "AudioVideo;Audio;Player"
                 appCategory = "AudioVideo"
                 shortcut = true
@@ -470,7 +470,7 @@ tasks.withType<org.jetbrains.compose.desktop.application.tasks.AbstractJPackageT
         }
     }
 
-// The Windows build's Octo.exe asks for the Segment Heap. The default process
+// The Windows build's Octor.exe asks for the Segment Heap. The default process
 // heap keeps the blocks the lyrics view frees committed, so the app's
 // committed memory climbs although nothing allocated is held; the Segment Heap
 // hands them back. The launcher's own manifest gets the heapType setting
@@ -527,7 +527,7 @@ fun embedSegmentHeap(exe: File, mt: File, work: File) {
 }
 
 // Unpacks an MSI the way an administrative install does (nothing is
-// installed), reads its Octo.exe's manifest back and fails the build when the
+// installed), reads its Octor.exe's manifest back and fails the build when the
 // heapType setting is not in it.
 fun checkMsiSegmentHeap(msi: File, mt: File, work: File) {
     val target = File(work, "msi-unpacked")
@@ -535,14 +535,14 @@ fun checkMsiSegmentHeap(msi: File, mt: File, work: File) {
     target.mkdirs()
     try {
         runTool("msiexec", "/a", msi.absolutePath, "/qn", "TARGETDIR=${target.absolutePath}")
-        val exe = target.walkTopDown().firstOrNull { it.name == "Octo.exe" } ?: throw GradleException("${msi.name} has no Octo.exe in it")
+        val exe = target.walkTopDown().firstOrNull { it.name == "Octor.exe" } ?: throw GradleException("${msi.name} has no Octor.exe in it")
         val back = File(work, "msi-read-back.manifest")
         back.delete()
         runTool(mt.absolutePath, "-nologo", "-inputresource:${exe.absolutePath};#1", "-out:${back.absolutePath}")
         if (!Regex("heapType[^>]*>\\s*SegmentHeap\\s*<").containsMatchIn(back.readText())) {
-            throw GradleException("The Octo.exe in ${msi.name} has no heapType SegmentHeap in its manifest")
+            throw GradleException("The Octor.exe in ${msi.name} has no heapType SegmentHeap in its manifest")
         }
-        logger.lifecycle("Segment Heap in the Octo.exe of ${msi.name}")
+        logger.lifecycle("Segment Heap in the Octor.exe of ${msi.name}")
     } finally {
         target.deleteRecursively()
     }
@@ -556,16 +556,16 @@ tasks.withType<org.jetbrains.compose.desktop.application.tasks.AbstractJPackageT
         inputs.property("segmentHeap", putsSegmentHeap)
         if (putsSegmentHeap) {
             doLast {
-                val mt = findMtExe() ?: throw GradleException("mt.exe (Windows SDK, Windows Kits\\10\\bin\\<version>\\x64) is needed to put the Segment Heap into Octo.exe and was not found")
-                val exes = destinationDir.get().asFile.walkTopDown().maxDepth(2).filter { it.name == "Octo.exe" }.toList()
-                if (exes.isEmpty()) throw GradleException("No Octo.exe under ${destinationDir.get().asFile} to put the Segment Heap into")
+                val mt = findMtExe() ?: throw GradleException("mt.exe (Windows SDK, Windows Kits\\10\\bin\\<version>\\x64) is needed to put the Segment Heap into Octor.exe and was not found")
+                val exes = destinationDir.get().asFile.walkTopDown().maxDepth(2).filter { it.name == "Octor.exe" }.toList()
+                if (exes.isEmpty()) throw GradleException("No Octor.exe under ${destinationDir.get().asFile} to put the Segment Heap into")
                 exes.forEach { embedSegmentHeap(it, mt, layout.buildDirectory.dir("segment-heap/$name").get().asFile) }
             }
         }
     }
 
 // The MSI is packed from the distributable above (jpackage's own image would
-// carry the stock launcher), and its Octo.exe is read back from the MSI.
+// carry the stock launcher), and its Octor.exe is read back from the MSI.
 if (putsSegmentHeap) {
     mapOf("packageMsi" to "createDistributable", "packageReleaseMsi" to "createReleaseDistributable").forEach { (packageName, imageName) ->
         tasks.withType<org.jetbrains.compose.desktop.application.tasks.AbstractJPackageTask>()
@@ -573,7 +573,7 @@ if (putsSegmentHeap) {
             .configureEach {
                 val image = tasks.named<org.jetbrains.compose.desktop.application.tasks.AbstractJPackageTask>(imageName)
                 dependsOn(image)
-                appImage.set(image.flatMap { it.destinationDir.dir("Octo") })
+                appImage.set(image.flatMap { it.destinationDir.dir("Octor") })
                 // Only the MSI this run made is checked: an older one left in
                 // the folder (another version, an earlier build) is not this
                 // build's and must not fail it. The file's name is not known
@@ -582,7 +582,7 @@ if (putsSegmentHeap) {
                 var startedAt = 0L
                 doFirst { startedAt = System.currentTimeMillis() - 2000 }
                 doLast {
-                    val mt = findMtExe() ?: throw GradleException("mt.exe (Windows SDK) is needed to check the MSI's Octo.exe and was not found")
+                    val mt = findMtExe() ?: throw GradleException("mt.exe (Windows SDK) is needed to check the MSI's Octor.exe and was not found")
                     val folder = destinationDir.get().asFile
                     val made = folder.listFiles { f -> f.extension == "msi" && f.lastModified() >= startedAt }.orEmpty().maxByOrNull { it.lastModified() }
                         ?: throw GradleException("No MSI under $folder was made by this run to check")
@@ -596,9 +596,9 @@ if (putsSegmentHeap) {
 // folder (and, on Windows, its PDB), and on Linux and Mac the engine still in
 // the jar. Run after each image task, reading the task's own output folder.
 fun packedResources(image: File): File = when {
-    hostOs.startsWith("windows") -> File(image, "Octo/app/resources")
-    hostOs.startsWith("mac") -> File(image, "Octo.app/Contents/app/resources")
-    else -> File(image, "Octo/lib/app/resources")
+    hostOs.startsWith("windows") -> File(image, "Octor/app/resources")
+    hostOs.startsWith("mac") -> File(image, "Octor.app/Contents/app/resources")
+    else -> File(image, "Octor/lib/app/resources")
 }
 
 fun checkPackedImage(image: File) {
@@ -731,7 +731,7 @@ tasks.withType<org.jetbrains.compose.desktop.application.tasks.AbstractJLinkTask
 }
 
 // The app as a zip that runs from wherever it is unpacked, installing
-// nothing: build/compose/binaries/main/zip/Octo-<version>-<system>.zip.
+// nothing: build/compose/binaries/main/zip/Octor-<version>-<system>.zip.
 // It carries portable/octo-portable beside the app's jars, which tells the
 // app it is not installed, so it never runs an installer over itself.
 val packagePortableZip by tasks.registering(Zip::class) {
@@ -739,20 +739,20 @@ val packagePortableZip by tasks.registering(Zip::class) {
     description = "Packs the app into a zip that runs without installing."
     dependsOn("createDistributable")
     from(layout.buildDirectory.dir("compose/binaries/main/app"))
-    from(file("portable/octo-portable")) { into(if (hostName.startsWith("windows")) "Octo/app" else "Octo/lib/app") }
-    archiveFileName = "Octo-$desktopVersion-$jnaFolder.zip"
+    from(file("portable/octo-portable")) { into(if (hostName.startsWith("windows")) "Octor/app" else "Octor/lib/app") }
+    archiveFileName = "Octor-$desktopVersion-$jnaFolder.zip"
     destinationDirectory = layout.buildDirectory.dir("compose/binaries/main/zip")
 }
 
 // The app as a Flatpak bundle, from the same app image as the DEB and RPM:
-// build/compose/binaries/main/flatpak/Octo-<version>-linux-x64.flatpak.
+// build/compose/binaries/main/flatpak/Octor-<version>-linux-x64.flatpak.
 // Linux only, with flatpak-builder and Flathub's runtime; the tools and the
 // sandbox are in packaging/linux/flatpak/flatpak.py.
 val packageFlatpak by tasks.registering(Exec::class) {
     group = "compose desktop"
     description = "Packs the app into a Flatpak bundle (Linux x64, needs flatpak-builder)."
     dependsOn("createDistributable")
-    val image = layout.buildDirectory.dir("compose/binaries/main/app/Octo")
+    val image = layout.buildDirectory.dir("compose/binaries/main/app/Octor")
     val out = layout.buildDirectory.dir("compose/binaries/main/flatpak")
     inputs.dir(file("packaging/linux/flatpak"))
     outputs.dir(out)
@@ -767,15 +767,15 @@ val packageFlatpak by tasks.registering(Exec::class) {
 }
 
 // The app as an AppImage and as an Arch Linux package, from the same app
-// image again: build/compose/binaries/main/appimage/Octo-<version>-linux-x64.AppImage
-// and build/compose/binaries/main/pacman/Octo-<version>-linux-x64.pkg.tar.zst.
+// image again: build/compose/binaries/main/appimage/Octor-<version>-linux-x64.AppImage
+// and build/compose/binaries/main/pacman/Octor-<version>-linux-x64.pkg.tar.zst.
 // Linux x64 only; packaging/linux/packages.py has the tools each needs.
 listOf("AppImage" to "appimage", "Pacman" to "pacman").forEach { (title, kind) ->
     tasks.register<Exec>("package$title") {
         group = "compose desktop"
         description = "Packs the app into ${if (kind == "appimage") "an AppImage" else "an Arch Linux package"} (Linux x64)."
         dependsOn("createDistributable")
-        val image = layout.buildDirectory.dir("compose/binaries/main/app/Octo")
+        val image = layout.buildDirectory.dir("compose/binaries/main/app/Octor")
         val out = layout.buildDirectory.dir("compose/binaries/main/$kind")
         inputs.dir(image)
         inputs.files(file("packaging/linux/packages.py"), file("packaging/linux/flatpak/app.winters.octo.desktop"))
@@ -805,8 +805,8 @@ tasks.matching { it.name == "packageDmg" || it.name == "packageReleaseDmg" }.con
     }
 }
 
-// Compose Multiplatform signs Octo.app inside createDistributable before
-// copying the file-association .icns icons into Octo.app/Contents/Resources,
+// Compose Multiplatform signs Octor.app inside createDistributable before
+// copying the file-association .icns icons into Octor.app/Contents/Resources,
 // which leaves those icons out of _CodeSignature/CodeResources and makes
 // Apple's notary reject Contents/MacOS/Octo as invalid. Re-seal the outer
 // bundle once those icons are in place, then verify the whole app tree
@@ -824,9 +824,9 @@ if (signsForMac && hostName.startsWith("mac")) {
                 if (macSigningIdentity.isEmpty()) {
                     throw GradleException("compose.desktop.mac.signing.identity must be set when compose.desktop.mac.sign=true")
                 }
-                val app = File(destinationDir.get().asFile, "Octo.app")
+                val app = File(destinationDir.get().asFile, "Octor.app")
                 if (!app.isDirectory) {
-                    throw GradleException("No Octo.app under ${destinationDir.get().asFile} to re-sign")
+                    throw GradleException("No Octor.app under ${destinationDir.get().asFile} to re-sign")
                 }
                 val fullIdentity = if (
                     macSigningIdentity.startsWith("Developer ID Application: ") ||

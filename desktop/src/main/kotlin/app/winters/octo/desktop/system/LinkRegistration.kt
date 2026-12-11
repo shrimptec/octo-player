@@ -31,7 +31,7 @@ fun linkCommand(program: String): String = "\"$program\" \"%1\""
 fun registerLinksOnWindows(program: String, key: String = LINK_KEY): Boolean {
     val command = linkCommand(program)
     if (linkProgramOnWindows(key) == command) return true
-    WindowsRegistry.write(key, null, "URL:Octo")
+    WindowsRegistry.write(key, null, "URL:Octor")
     WindowsRegistry.write(key, "URL Protocol", "")
     WindowsRegistry.write("$key\\DefaultIcon", null, "\"$program\",0")
     WindowsRegistry.write("$key\\shell\\open\\command", null, command)
@@ -55,13 +55,13 @@ internal const val LINK_KEY = "Software\\Classes\\octo"
 // the same app, handed the files and links it is opened with.
 
 // The desktop entry for the installed program. The package keeps its icon
-// beside the program: /opt/octo/bin/Octo has /opt/octo/lib/Octo.png.
+// beside the program: /opt/octo/bin/Octor has /opt/octo/lib/Octor.png.
 fun linuxDesktopEntry(program: String, icon: String = packageIcon(program)): String {
     val types = (AUDIO_TYPES + "x-scheme-handler/octo").joinToString(";", postfix = ";")
     return """
         [Desktop Entry]
         Type=Application
-        Name=Octo
+        Name=Octor
         Comment=A music player for Subsonic, Navidrome and Octo servers
         Exec="$program" %U
         Icon=$icon
@@ -127,11 +127,11 @@ fun linuxApplicationsFolder(env: (String) -> String? = System::getenv, home: Str
 }
 
 // The package's entry name, which the media controls announce too.
-private const val LINUX_ENTRY = "octo-Octo.desktop"
+private const val LINUX_ENTRY = "octor-Octor.desktop"
 
-// The icon jpackage keeps beside the program: /opt/octo/bin/Octo has
-// /opt/octo/lib/Octo.png.
-private fun packageIcon(program: String): String = program.substringBeforeLast('/').substringBeforeLast('/') + "/lib/Octo.png"
+// The icon jpackage keeps beside the program: /opt/octo/bin/Octor has
+// /opt/octo/lib/Octor.png.
+private fun packageIcon(program: String): String = program.substringBeforeLast('/').substringBeforeLast('/') + "/lib/Octor.png"
 
 // The AppImage's icon, as kept in the user's own icons.
 private const val APP_ICON = "app.winters.octo.png"

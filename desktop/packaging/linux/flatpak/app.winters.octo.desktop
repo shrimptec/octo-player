@@ -1,6 +1,6 @@
 [Desktop Entry]
 Type=Application
-Name=Octo
+Name=Octor
 GenericName=Music Player
 Comment=A music player for Subsonic, Navidrome and Octo servers
 Exec=octo %U

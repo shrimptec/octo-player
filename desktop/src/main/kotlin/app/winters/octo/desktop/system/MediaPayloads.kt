@@ -134,7 +134,7 @@ object Mpris {
         "CanQuit" to true,
         "CanRaise" to true,
         "HasTrackList" to false,
-        "Identity" to "Octo",
+        "Identity" to "Octor",
         // The launcher file Octo runs from: the packages' (package name, then
         // app name), or the Flatpak's id.
         "DesktopEntry" to linuxDesktopId(),

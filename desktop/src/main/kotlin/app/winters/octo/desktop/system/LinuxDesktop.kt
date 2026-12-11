@@ -261,7 +261,7 @@ class LinuxNotifier(private val iconPath: String?) : Notifier {
                 val bus = connection ?: DBusConnectionBuilder.forSessionBus().build().also { connection = it }
                 val service = bus.getRemoteObject("org.freedesktop.Notifications", "/org/freedesktop/Notifications", DesktopNotifications::class.java)
                 val hints = mapOf("category" to Variant("x-gnome.music"), "transient" to Variant(true), "desktop-entry" to Variant(linuxDesktopId()))
-                lastId = service.Notify("Octo", lastId, iconPath.orEmpty(), title, text, emptyList(), hints, 5000)
+                lastId = service.Notify("Octor", lastId, iconPath.orEmpty(), title, text, emptyList(), hints, 5000)
             }
         }
     }

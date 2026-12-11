@@ -72,12 +72,12 @@ Each version is one release on the [Releases page](https://github.com/winters27/
 
 | Device | File | How |
 | --- | --- | --- |
-| Android 10 and newer | `Octo-<version>-android.apk` | Open it and allow your browser or file manager to install apps when Android asks. Or add [Octo's F-Droid repository](https://winters27.github.io/octo/fdroid/) in F-Droid, Droid-ify or Neo Store, and the app updates there like any other. |
-| iPhone, iOS 26 and newer | `Octo-<version>-iPhone.ipa` | Install it with a sideloading app such as AltStore or SideStore. TestFlight is coming. |
+| Android 10 and newer | `Octor-<version>-android.apk` | Open it and allow your browser or file manager to install apps when Android asks. Or add [Octo's F-Droid repository](https://winters27.github.io/octo/fdroid/) in F-Droid, Droid-ify or Neo Store, and the app updates there like any other. |
+| iPhone, iOS 26 and newer | `Octor-<version>-iPhone.ipa` | Install it with a sideloading app such as AltStore or SideStore. TestFlight is coming. |
 | Windows | `.msi` or portable zip | The installer needs no administrator rights. It isn't code signed yet, so Windows asks the first time you open Octo. |
-| Linux, Flatpak | `Octo-<version>-linux-x64.flatpak` | `flatpak install --user Octo-<version>-linux-x64.flatpak`; it brings its runtime from Flathub. |
-| Linux, AppImage | `Octo-<version>-linux-x64.AppImage` | `chmod +x` it, then open it. Keep it in a folder of your own, such as `~/Applications`, and it updates itself. |
-| Arch Linux | `Octo-<version>-linux-x64.pkg.tar.zst` | `sudo pacman -U Octo-<version>-linux-x64.pkg.tar.zst` |
+| Linux, Flatpak | `Octor-<version>-linux-x64.flatpak` | `flatpak install --user Octor-<version>-linux-x64.flatpak`; it brings its runtime from Flathub. |
+| Linux, AppImage | `Octor-<version>-linux-x64.AppImage` | `chmod +x` it, then open it. Keep it in a folder of your own, such as `~/Applications`, and it updates itself. |
+| Arch Linux | `Octor-<version>-linux-x64.pkg.tar.zst` | `sudo pacman -U Octor-<version>-linux-x64.pkg.tar.zst` |
 | Debian, Ubuntu, Fedora | `.deb` or `.rpm` | Install it with your package manager, or use the portable zip. |
 
 The desktop app carries its own Java 25 runtime, so nothing else needs installing. A Mac build for Apple silicon is coming.

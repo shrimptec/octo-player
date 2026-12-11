@@ -35,7 +35,7 @@ if $when; then
         update-desktop-database -q /usr/share/applications || true
     fi
     if command -v xdg-mime >/dev/null 2>&1; then
-        xdg-mime default octo-Octo.desktop x-scheme-handler/octo || true
+        xdg-mime default octor-Octor.desktop x-scheme-handler/octo || true
     fi
 fi
 # End of octo:// links.

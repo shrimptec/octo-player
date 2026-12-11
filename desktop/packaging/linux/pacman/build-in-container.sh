@@ -18,7 +18,7 @@ runuser -u builder -- makepkg --nodeps --noconfirm
 pacman -U --noconfirm ./*.pkg.tar.zst
 pacman -Qkk octo-player
 test -x /usr/bin/octo
-test -f /usr/share/applications/octo-Octo.desktop
+test -f /usr/share/applications/octor-Octor.desktop
 test -f /usr/share/icons/hicolor/512x512/apps/app.winters.octo.png
 # A release must upgrade its own early versions, numbered or named.
 test "$(vercmp "$EARLY_PKGVER" "$STABLE_PKGVER")" -lt 0

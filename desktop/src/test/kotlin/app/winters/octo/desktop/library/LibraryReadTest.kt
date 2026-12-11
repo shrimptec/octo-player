@@ -84,8 +84,8 @@ class LibraryReadTest {
 
     @Test
     fun theTraySaysHowFarAReadIs() {
-        assertEquals("Octo: Reading your songs, 300 of 2,000", trayTooltip(null, run(done = 300, of = 2_000)))
-        assertEquals("Octo: Connecting to Home", trayTooltip(null, run(CopyStep.Connect)))
-        assertEquals("Octo", trayTooltip(null, null))
+        assertEquals("Octor: Reading your songs, 300 of 2,000", trayTooltip(null, run(done = 300, of = 2_000)))
+        assertEquals("Octor: Connecting to Home", trayTooltip(null, run(CopyStep.Connect)))
+        assertEquals("Octor", trayTooltip(null, null))
     }
 }

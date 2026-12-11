@@ -21,7 +21,7 @@ fun defaultWindowsProgram(
     home: String = System.getProperty("user.home").orEmpty(),
 ): File {
     val local = env("LOCALAPPDATA")?.takeIf(String::isNotBlank) ?: "$home\\AppData\\Local"
-    return File("$local\\$WINDOWS_INSTALL_FOLDER\\Octo.exe")
+    return File("$local\\$WINDOWS_INSTALL_FOLDER\\Octor.exe")
 }
 
 // The places that name Octo's program to start it: Start with Windows, and
@@ -86,7 +86,7 @@ object WindowsInstall {
         appendLine("    \$installer = New-Object -ComObject WindowsInstaller.Installer")
         appendLine("    foreach (\$code in @(Get-Msi \$installer 'RelatedProducts' @(${quote("{" + upgradeCode.uppercase() + "}")}))) {")
         appendLine("        \$folder = Get-Msi \$installer 'ProductInfo' @(\$code, 'InstallLocation')")
-        appendLine("        if (-not \$octo -and \$folder -and (Test-Path -LiteralPath (Join-Path \$folder 'Octo.exe'))) { \$octo = Join-Path \$folder 'Octo.exe' }")
+        appendLine("        if (-not \$octo -and \$folder -and (Test-Path -LiteralPath (Join-Path \$folder 'Octor.exe'))) { \$octo = Join-Path \$folder 'Octor.exe' }")
         appendLine("    }")
         appendLine("} catch {}")
         val places = listOfNotNull(program, fallback).joinToString(", ") { quote(it.path) }
@@ -94,7 +94,7 @@ object WindowsInstall {
     }
 
     // When $octo is not the old program, each value that starts it by its
-    // quoted path ("C:\...\Octo.exe" --tray) names the new one instead.
+    // quoted path ("C:\...\Octor.exe" --tray) names the new one instead.
     fun pointAtProgram(program: File, values: List<Pair<String, String>>): String = buildString {
         appendLine("if (\$octo -and \$octo -ne ${quote(program.path)}) {")
         appendLine("    \$was = ${quote("\"" + program.path + "\"")}")
@@ -132,7 +132,7 @@ object WindowsInstall {
 // started it when that is Octo's own program.
 fun octoProcesses(self: ProcessHandle = ProcessHandle.current()): List<Long> {
     val parent = self.parent().orElse(null)?.takeIf { handle ->
-        handle.info().command().orElse("").substringAfterLast('\\').substringAfterLast('/').equals("Octo.exe", ignoreCase = true)
+        handle.info().command().orElse("").substringAfterLast('\\').substringAfterLast('/').equals("Octor.exe", ignoreCase = true)
     }
     return listOfNotNull(self.pid(), parent?.pid())
 }
